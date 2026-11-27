@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maps &amp; Trails for iOS — Every Journey Leaves a Mark</title>
+  <meta name="description" content="Maps &amp; Trails is an iOS travel map. Record the countries and cities you have explored, celebrate them in six artwork themes, and print a high-resolution map to pin at home.">
+  <meta name="author" content="EspeeLabs">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3ead8">
+  <link rel="canonical" href="https://espeelabs.com/mapsandtrails/">
+  <link rel="icon" href="media/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="media/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EspeeLabs">
+  <meta property="og:title" content="Maps &amp; Trails for iOS — Every Journey Leaves a Mark">
+  <meta property="og:description" content="Map the countries and cities you’ve explored. Share your travels in six artwork themes or print a map to pin at home.">
+  <meta property="og:url" content="https://espeelabs.com/mapsandtrails/">
+  <meta property="og:image" content="https://espeelabs.com/mapsandtrails/media/artwork/my-travel-journey.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="My Travel Journey artwork from Maps &amp; Trails">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Maps &amp; Trails for iOS — Every Journey Leaves a Mark">
+  <meta name="twitter:description" content="Map the countries and cities you’ve explored. Share your travels in six artwork themes or print a map to pin at home.">
+  <meta name="twitter:image" content="https://espeelabs.com/mapsandtrails/media/artwork/my-travel-journey.jpg">
+  <meta name="twitter:image:alt" content="My Travel Journey artwork from Maps &amp; Trails">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Maps & Trails",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "iOS",
+    "url": "https://espeelabs.com/mapsandtrails/",
+    "image": "https://espeelabs.com/mapsandtrails/media/icon.png",
+    "description": "An iOS travel app that turns visited cities and countries into a personal antique world map you can revisit, share, and print.",
+    "author": { "@type": "Organization", "name": "EspeeLabs", "url": "https://espeelabs.com/" }
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #2a1a10;
+      --ink-deep: #1a100a;
+      --muted: #6a5340;
+      --gold-deep: #8a5a12;
+      --cream: #f3ead8;
+      --paper: #fffaf1;
+      --line: #d9c7a8;
+      --ruby: #9b2c3a;
+      --emerald: #2f6b4f;
+      --sapphire: #2f4f7a;
+      --amethyst: #6b3d7a;
+      --amber: #c4842a;
+      --turquoise: #2a7a74;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--cream); }
+    img { max-width: 100%; height: auto; }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .12em; }
+    a:focus-visible {
+      outline: 2px solid var(--gold-deep);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      z-index: 20;
+      background: var(--ink-deep);
+      color: var(--paper);
+      padding: .6rem 1rem;
+    }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(100% - 32px, 1120px); margin-inline: auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 18px 0 14px;
+    }
+    .brand { line-height: 0; text-decoration: none; }
+    .brand img {
+      display: block;
+      height: 28px;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 14px;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav a:hover { color: var(--ink-deep); text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 52px);
+      padding: 32px clamp(0px, 2vw, 28px) 38px;
+    }
+    .hero-logo {
+      display: block;
+      width: min(100%, clamp(220px, 27vw, 320px));
+      margin-bottom: 20px;
+    }
+    h1, h2 {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      line-height: 1.08;
+      color: var(--ink-deep);
+      text-wrap: balance;
+    }
+    h1 {
+      margin: 0 0 12px;
+      max-width: 16ch;
+      font-size: clamp(2.15rem, 4.1vw, 3.4rem);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.85rem, 4.2vw, 2.6rem);
+    }
+    .lede {
+      margin: 0;
+      max-width: 34rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .hero-art {
+      display: block;
+      width: 100%;
+    }
+    .store-status {
+      display: inline-block;
+      margin: 20px 0 0;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      font-size: .875rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .section { padding: 28px 0 56px; }
+    .section-head { margin-bottom: 22px; }
+    .overview {
+      padding: 6px 0 8px;
+    }
+    .overview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .craft-stage {
+      position: relative;
+      isolation: isolate;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #e6d3a8;
+    }
+    .world { margin: 0; }
+    .world img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2.15 / 1;
+      object-fit: cover;
+      object-position: center 38%;
+    }
+    .gems { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .gem {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(90, 50, 20, .4);
+      box-shadow: 0 4px 8px rgba(40, 20, 8, .28), inset 0 -3px 4px rgba(0,0,0,.2), inset 3px 3px 5px rgba(255,255,255,.45);
+    }
+    .gem.ruby { background: var(--ruby); left: 18%; top: 40%; }
+    .gem.emerald { background: var(--emerald); left: 27%; top: 68%; width: 18px; height: 18px; }
+    .gem.sapphire { background: var(--sapphire); left: 49%; top: 34%; width: 20px; height: 20px; }
+    .gem.amethyst { background: var(--amethyst); left: 53%; top: 42%; }
+    .gem.amber { background: var(--amber); left: 68%; top: 46%; }
+    .gem.turquoise { background: var(--turquoise); left: 84%; top: 58%; width: 22px; height: 22px; }
+    .gem::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      top: 16%;
+      width: 34%;
+      height: 28%;
+      border-radius: 50%;
+      background: rgba(255,255,255,.55);
+    }
+    .craft-card {
+      position: absolute;
+      z-index: 3;
+      left: 4%;
+      bottom: 7%;
+      width: min(42%, 268px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 16px 32px rgba(40, 20, 8, .16);
+    }
+    .action-name {
+      margin: 0 0 12px;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink-deep);
+    }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 8px;
+      font-size: .92rem;
+      color: var(--ink);
+    }
+    .search svg { flex: 0 0 auto; color: var(--gold-deep); }
+    .places {
+      list-style: none;
+      margin: 10px 0 12px;
+      padding: 0;
+    }
+    .places li {
+      padding: 6px 0;
+      font-size: .92rem;
+      color: var(--muted);
+    }
+    .places li.is-chosen {
+      color: var(--ink-deep);
+      font-weight: 600;
+    }
+    .pin-moment {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 4px;
+    }
+    .featured-gem {
+      flex: 0 0 auto;
+      filter: drop-shadow(0 6px 8px rgba(40, 20, 8, .28));
+    }
+    .pin-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      color: var(--gold-deep);
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .tell {
+      overflow-x: clip;
+      background: #1c1410;
+      color: #f4e8d4;
+      padding-block: clamp(24px, 3vw, 36px) clamp(28px, 4vw, 48px);
+    }
+    .tell h2 { color: #fff6e8; }
+    .tell .lede { color: #cbb6a0; max-width: 38rem; }
+    .tell .wrap { width: min(100% - 32px, 1180px); }
+    .tell .section-head { margin-bottom: 16px; }
+    .tell-block + .tell-block { margin-top: clamp(12px, 2vw, 22px); }
+    .tell-kicker {
+      margin: 0 0 6px;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+      font-weight: 600;
+      color: #fff6e8;
+    }
+    .postcard-scene {
+      position: relative;
+      height: min(54vw, 560px);
+      margin-block-start: clamp(-28px, -2.4vw, -8px);
+      perspective: 1400px;
+      perspective-origin: 50% 20%;
+    }
+    .tabletop {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: 2%;
+      height: 96%;
+      transform: rotateX(42deg) rotateZ(-1.8deg);
+      transform-style: preserve-3d;
+      background:
+        linear-gradient(180deg, rgba(40, 22, 10, .12), rgba(20, 10, 4, .22)),
+        url("media/props/table-walnut.webp") center / cover;
+      border-radius: 18px;
+      box-shadow:
+        0 28px 48px rgba(0, 0, 0, .48),
+        inset 0 1px 0 rgba(255, 230, 190, .18);
+    }
+    .postcard {
+      position: absolute;
+      width: 32.5%;
+      margin: 0;
+      padding: 7px 7px 22px;
+      background:
+        linear-gradient(180deg, rgba(255, 250, 241, .92), rgba(247, 237, 214, .96)),
+        url("media/parchment.webp") center / cover;
+      border-radius: 3px;
+      box-shadow:
+        0 1px 0 #efe2c8,
+        1px 2px 0 #d8c5a4,
+        2px 4px 0 #c4ad86,
+        10px 22px 28px rgba(20, 10, 4, .38);
+      transform-origin: center center;
+    }
+    .postcard img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+      object-fit: contain;
+      background: #efe6d4;
+    }
+    .postcard::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("media/parchment.webp") center / cover;
+      mix-blend-mode: multiply;
+      opacity: .16;
+      pointer-events: none;
+    }
+    .pc-name {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 5px;
+      margin: 0;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: .62rem;
+      letter-spacing: .04em;
+      color: #6a5340;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pc1 { top: 8%; left: 3%; z-index: 2; transform: translateZ(14px) rotateZ(-10deg); }
+    .pc2 { top: 5%; left: 34%; z-index: 3; transform: translateZ(16px) rotateZ(4.5deg); }
+    .pc3 { top: 10%; left: 64.5%; z-index: 2; transform: translateZ(13px) rotateZ(-5.5deg); }
+    .pc4 { top: 50%; left: 6.5%; z-index: 4; transform: translateZ(20px) rotateZ(7deg); }
+    .pc5 { top: 55%; left: 36.5%; z-index: 5; transform: translateZ(22px) rotateZ(-7.5deg); }
+    .pc6 { top: 46%; left: 62%; z-index: 4; transform: translateZ(18px) rotateZ(8.5deg); }
+
+    .social-block .tell-kicker {
+      font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+      color: #f4ead8;
+    }
+    .share-scene {
+      margin: 0;
+    }
+    .share-composition {
+      position: relative;
+      mask-image:
+        linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+        linear-gradient(to bottom, transparent, #000 .8%, #000 91%, transparent);
+      mask-composite: intersect;
+    }
+    .share-scene img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    /* These bounds match the post image areas in the 2048 × 1374 phone illustration. */
+    .share-screen {
+      position: absolute;
+      display: grid;
+      align-items: center;
+      background: #f4efe9;
+    }
+    .share-screen-facebook {
+      inset: 23.65% 54.10% 51.24% 19.34%;
+    }
+    .share-screen-instagram {
+      inset: 19.58% 18.36% 52.18% 54.44%;
+    }
+    .share-caption {
+      margin-top: 4px;
+      color: #cbb8a2;
+      font-size: .875rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .life { padding-block: 24px 32px; }
+    .life .section-head { margin-bottom: 16px; }
+    .life-scene {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+    .life-scene img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 18px 0 32px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    footer a { color: var(--ink); }
+
+    @media (min-width: 860px) {
+      .brand img { height: 32px; }
+      .gem { width: 22px; height: 22px; }
+      .gem.sapphire, .gem.turquoise { width: 26px; height: 26px; }
+    }
+    @media (max-width: 859px) {
+      .world img { aspect-ratio: 1.22 / 1; }
+      .craft-card {
+        left: 4.5%;
+        right: auto;
+        bottom: 5%;
+        width: min(78%, 280px);
+        padding: 12px 14px 10px;
+      }
+      .places { margin: 6px 0 8px; }
+      .places li:last-child { display: none; }
+      .postcard-scene { height: min(128vw, 640px); }
+      .tabletop {
+        left: 3%;
+        right: 3%;
+        transform: rotateX(26deg) rotateZ(-1.2deg);
+      }
+      .postcard { width: 50%; padding: 6px 6px 20px; }
+      .pc1 { top: 4%; left: 2%; transform: translateZ(10px) rotateZ(-8deg); }
+      .pc2 { top: 7%; left: 48%; transform: translateZ(12px) rotateZ(6deg); }
+      .pc3 { top: 35%; left: 3%; transform: translateZ(14px) rotateZ(5deg); }
+      .pc4 { top: 37%; left: 48%; transform: translateZ(13px) rotateZ(-7deg); }
+      .pc5 { top: 60%; left: 5%; transform: translateZ(16px) rotateZ(-5deg); }
+      .pc6 { top: 62%; left: 46%; transform: translateZ(15px) rotateZ(8deg); }
+    }
+    @media (max-width: 640px) {
+      header { flex-direction: column; }
+      header nav { justify-content: center; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 20px;
+        padding: 22px 0 18px;
+        text-align: center;
+      }
+      .hero-logo, .hero h1 { margin-inline: auto; }
+      .hero-art { width: min(96%, 420px); }
+    }
+    @media (max-width: 520px) {
+      .wrap, .tell .wrap { width: calc(100% - 24px); }
+      nav { font-size: .74rem; }
+      .pc-name { font-size: .55rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">
+        <img src="media/espeelabs-logo.webp" width="288" height="106" alt="EspeeLabs">
+      </a>
+      <nav aria-label="Product story">
+        <a href="#craft">Craft Your World</a>
+        <a href="#tell">Tell the World</a>
+        <a href="#life">Bring It to Life</a>
+      </nav>
+    </header>
+  </div>
+
+  <main id="content" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div>
+        <img class="hero-logo" src="media/logo.png" width="640" height="273" alt="Maps &amp; Trails">
+        <h1 id="hero-title">Every Journey Leaves a Mark.</h1>
+        <p class="lede">Your travels. Your memories. Your world.</p>
+        <p class="store-status">App Store · Coming Soon</p>
+      </div>
+      <img class="hero-art" src="media/explorers-compass.webp" width="1280" height="721" fetchpriority="high" alt="An antique brass compass on an unrolled parchment world map with emerald, ruby and sapphire pins">
+    </section>
+    <section class="overview" aria-label="Maps and Trails in three steps">
+      <div class="wrap">
+        <img src="media/props/story-summary.jpg" width="1024" height="341" alt="Craft Your World. Record the countries and cities you’ve explored. Tell the World. Turn your travels into personalized artwork. Bring It to Life. Print your map and create a physical pin map at home.">
+      </div>
+    </section>
+    <section class="section" id="craft" aria-labelledby="craft-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="craft-title">Craft Your World.</h2>
+          <p class="lede">Record the countries and cities you have explored.</p>
+        </div>
+        <div class="craft-stage">
+          <figure class="world">
+            <img src="media/map-crop.webp" width="1180" height="520" loading="lazy" decoding="async" alt="Illustrated parchment world map with gold-highlighted countries and gemstone city pins">
+          </figure>
+          <div class="gems" aria-hidden="true">
+            <span class="gem ruby"></span>
+            <span class="gem emerald"></span>
+            <span class="gem sapphire"></span>
+            <span class="gem amethyst"></span>
+            <span class="gem amber"></span>
+            <span class="gem turquoise"></span>
+          </div>
+          <div class="craft-card" role="group" aria-label="Example of adding a location">
+            <p class="action-name">Add a Location</p>
+            <div class="search">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2"/></svg>
+              <span>Kyoto · Japan</span>
+            </div>
+            <ul class="places">
+              <li class="is-chosen">Kyoto, Japan</li>
+              <li>Osaka, Japan</li>
+            </ul>
+            <div class="pin-moment">
+              <svg class="featured-gem" width="44" height="56" viewBox="0 0 44 56" aria-hidden="true">
+                <circle cx="22" cy="18" r="15" fill="#2a7a74" stroke="#143e3a" stroke-width="2"/>
+                <path d="M22 6l4.2 8.4 9.3 1.2-6.8 6.4 1.8 9.2L22 26.8 13.5 31.2l1.8-9.2-6.8-6.4 9.3-1.2z" fill="#3a9a90" opacity=".55"/>
+                <circle cx="17" cy="13" r="4.5" fill="#c8f0ea"/>
+                <path d="M22 33v19" stroke="#7a5a32" stroke-width="3.2" stroke-linecap="round"/>
+              </svg>
+              <span class="pin-label">Pin to Map</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tell" id="tell" aria-labelledby="tell-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="tell-title">Tell the World.</h2>
+          <p class="lede">Celebrate your travels with six beautifully crafted artwork themes. Choose your favourite and share your story.</p>
+        </div>
+
+        <div class="tell-block">
+          <h3 class="tell-kicker">Choose a Theme</h3>
+          <div class="postcard-scene">
+            <div class="tabletop">
+              <figure class="postcard pc1">
+                <img src="media/artwork/my-travel-journey.jpg" width="1200" height="600" loading="lazy" decoding="async" alt="A tent in a mountain landscape with an illustrated map and continent badges">
+                <figcaption class="pc-name">My Travel Journey</figcaption>
+              </figure>
+              <figure class="postcard pc2">
+                <img src="media/artwork/paint-your-world-gold.webp" width="960" height="480" loading="lazy" decoding="async" alt="A gold-highlighted world map and travel reflections on parchment">
+                <figcaption class="pc-name">Paint Your World Gold</figcaption>
+              </figure>
+              <figure class="postcard pc3">
+                <img src="media/artwork/the-world-awaits.webp" width="960" height="480" loading="lazy" decoding="async" alt="An illuminated igloo under the northern lights beside a travel map">
+                <figcaption class="pc-name">The World Awaits</figcaption>
+              </figure>
+              <figure class="postcard pc4">
+                <img src="media/artwork/live-untamed.webp" width="960" height="480" loading="lazy" decoding="async" alt="Alpine scenery, rafting, paragliding, and surf alongside country and city counts">
+                <figcaption class="pc-name">Live Untamed</figcaption>
+              </figure>
+              <figure class="postcard pc5">
+                <img src="media/artwork/a-journey-within.webp" width="960" height="480" loading="lazy" decoding="async" alt="A misty garden lake, illustrated world map, and travel statistics">
+                <figcaption class="pc-name">A Journey Within</figcaption>
+              </figure>
+              <figure class="postcard pc6">
+                <img src="media/artwork/beyond-the-skyline.webp" width="960" height="480" loading="lazy" decoding="async" alt="An illuminated city waterfront at night beside a world map and city count">
+                <figcaption class="pc-name">Beyond the Skyline</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="tell-block social-block">
+          <h3 class="tell-kicker">See Your Travels Shared</h3>
+          <figure class="share-scene">
+            <div class="share-composition">
+              <img src="media/props/travels-shared.webp" width="2048" height="1374" loading="lazy" decoding="async" alt="Two smartphones held in hand, showing A Journey Within in a Facebook post and Beyond the Skyline in an Instagram post">
+              <div class="share-screen share-screen-facebook">
+                <img src="media/artwork/a-journey-within.webp" width="960" height="480" loading="lazy" decoding="async" alt="">
+              </div>
+              <div class="share-screen share-screen-instagram">
+                <img src="media/artwork/beyond-the-skyline.webp" width="960" height="480" loading="lazy" decoding="async" alt="">
+              </div>
+            </div>
+            <figcaption class="share-caption">Illustrative social posts</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section life" id="life" aria-labelledby="life-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="life-title">Bring It to Life.</h2>
+          <p class="lede">Print high-resolution world maps and create your own physical pin map at home.</p>
+        </div>
+        <figure class="life-scene">
+          <img src="media/props/bring-it-to-life.webp" width="1672" height="941" loading="lazy" decoding="async" alt="A printed My World map hanging on a living-room wall with colored pins and a magnified view of Malaysia">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <p>© EspeeLabs · Maps &amp; Trails</p>
+      <nav aria-label="Footer">
+        <a href="/">EspeeLabs</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
