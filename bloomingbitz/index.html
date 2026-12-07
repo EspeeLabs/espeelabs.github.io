@@ -59,7 +59,7 @@
     img { max-width: 100%; height: auto; }
     a { color: inherit; text-underline-offset: .2em; }
     a:hover { text-decoration-thickness: .12em; }
-    a:focus-visible, button:focus-visible, .store-btn:focus-visible {
+    a:focus-visible, button:focus-visible {
       outline: 2px solid var(--terracotta);
       outline-offset: 4px;
       border-radius: 4px;
@@ -143,21 +143,12 @@
       display: block;
     }
     .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
-    .store-btn {
+    .app-store-badge {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      background: var(--terracotta-deep);
-      color: #fff;
-      font-weight: 600;
-      letter-spacing: -.01em;
-      text-align: center;
-      text-decoration: none;
+      padding: 12px;
+      vertical-align: top;
     }
-    .store-btn:hover { text-decoration: underline; }
+    .app-store-badge img { height: 48px; width: auto; }
     .story { padding-bottom: 80px; }
     .story-head {
       display: flex;
@@ -584,7 +575,9 @@
           <p class="subtitle">A Message Worth Walking For</p>
           <h1 id="promise">Turn Every Step Into a Discovery.</h1>
           <div class="cta-row">
-            <a class="store-btn" href="https://apps.apple.com/app/id6835738047">Download on the App Store</a>
+            <a class="app-store-badge" href="https://apps.apple.com/app/id6835738047">
+              <img src="media/app-store-badge.svg" width="144" height="48" alt="Download on the App Store">
+            </a>
           </div>
         </div>
         <div class="hero-visual">
@@ -728,12 +721,15 @@
         <h2 id="download">Available for iPhone</h2>
         <p>BloomingBitz is a walking experience from EspeeLabs.</p>
         <div class="cta-row">
-          <a class="store-btn" href="https://apps.apple.com/app/id6835738047">Download on the App Store</a>
+          <a class="app-store-badge" href="https://apps.apple.com/app/id6835738047">
+            <img src="media/app-store-badge.svg" width="144" height="48" alt="Download on the App Store">
+          </a>
         </div>
       </section>
 
       <footer>
-        <p>© EspeeLabs · BloomingBitz</p>
+        <p>© EspeeLabs · BloomingBitz<br>
+          Apple, the Apple logo, App Store, and iPhone are trademarks of Apple Inc.</p>
         <nav aria-label="Footer">
           <a href="/">EspeeLabs</a>
           <a href="/bloomingbitz/privacy/">Privacy Policy</a>
