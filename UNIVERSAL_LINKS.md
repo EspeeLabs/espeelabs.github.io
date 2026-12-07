@@ -6,7 +6,7 @@ Before distributing the app, verify direct public HTTPS 200 responses for AASA (
 
 The invitation URL is `https://espeelabs.com/bloomingbitz/b/#<token>`. JavaScript reads only the fragment and copies `BBP1:<token>` locally on a button tap, with selectable fallback. Do not add analytics, third-party scripts, token-dependent network requests or redirect chains. All previews are generic. Fragments are absent from normal HTTP request URLs but remain visible to messaging providers and browser-side code/history.
 
-The numeric App Store listing was not available: installation copy deliberately contains no invented store destination. Add the confirmed listing when available, using a fixed URL with no invitation data. Recipients install and then return to the original message and tap again; there is no deferred-install routing.
+The invitation and marketing pages use the fixed [BloomingBitz App Store URL](https://apps.apple.com/app/id6835738047) without invitation data. After installing BloomingBitz, recipients return to the original message and tap the invitation again. If it opens in a browser, they can copy the Bloom Code and paste it into **Discover the Message** in BloomingBitz.
 
 Physical acceptance: actual Messages/WhatsApp sharing, ordinary/maximum-length tokens, installed cold/warm launch, absent-app fallback, clipboard denial, missing/corrupt fragment, hash changes, and browser network inspection. A direct fallback opened in the same domain is not a guaranteed app-launch button.
 

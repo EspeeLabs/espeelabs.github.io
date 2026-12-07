@@ -150,14 +150,14 @@
       min-height: 48px;
       padding: 12px 22px;
       border-radius: 999px;
-      background: #b0a49a;
+      background: var(--terracotta-deep);
       color: #fff;
       font-weight: 600;
       letter-spacing: -.01em;
-      cursor: not-allowed;
-      user-select: none;
+      text-align: center;
+      text-decoration: none;
     }
-    .cta-note { margin: 0; color: var(--muted); font-size: .875rem; }
+    .store-btn:hover { text-decoration: underline; }
     .story { padding-bottom: 80px; }
     .story-head {
       display: flex;
@@ -584,8 +584,7 @@
           <p class="subtitle">A Message Worth Walking For</p>
           <h1 id="promise">Turn Every Step Into a Discovery.</h1>
           <div class="cta-row">
-            <span class="store-btn" role="note" aria-disabled="true">App Store · Coming Soon</span>
-            <p class="cta-note">iPhone. Available at launch.</p>
+            <a class="store-btn" href="https://apps.apple.com/app/id6835738047">Download on the App Store</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -724,12 +723,12 @@
     </section>
 
     <div class="wrap">
-      <section class="cta-band" aria-labelledby="soon">
+      <section class="cta-band" aria-labelledby="download">
         <img class="logo" src="media/logo.png" width="804" height="479" alt="">
-        <h2 id="soon">Coming soon to the App Store</h2>
-        <p>BloomingBitz is an iPhone walking experience from EspeeLabs. The download will open here when the listing is live. Until then, this button stays inactive.</p>
+        <h2 id="download">Available for iPhone</h2>
+        <p>BloomingBitz is a walking experience from EspeeLabs.</p>
         <div class="cta-row">
-          <span class="store-btn" role="note" aria-disabled="true">App Store · Coming Soon</span>
+          <a class="store-btn" href="https://apps.apple.com/app/id6835738047">Download on the App Store</a>
         </div>
       </section>
 
