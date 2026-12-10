@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BloomingBitz comic draft — review preview</title>
+  <style>
+    :root {
+      --ink: #2b221c;
+      --muted: #6b5b50;
+      --paper: #f6eee6;
+      --paper-2: #fff8f2;
+      --line: #e4d4c6;
+      --terracotta: #b85c38;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--line);
+    }
+    header p { margin: 0; color: var(--muted); font-size: .9rem; max-width: 40rem; }
+    h1 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 650; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a, nav button {
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    nav a[aria-current="page"], nav button[aria-pressed="true"] {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #fff;
+    }
+    main { padding: 24px 20px 64px; max-width: 1100px; margin: 0 auto; }
+    .view { display: none; }
+    .view.is-on { display: block; }
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--terracotta);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h2 { margin: 0 0 20px; font-weight: 600; }
+    .grid-2x4 {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 16px;
+    }
+    figure { margin: 0; }
+    .grid-2x4 img, .compare img, .product img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #ead9cc;
+      border-radius: 12px;
+    }
+    figcaption { padding: 8px 2px 0; }
+    .title {
+      display: block;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+    .caption {
+      margin: 0;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: .95rem;
+      line-height: 1.4;
+    }
+    .compare {
+      display: grid;
+      gap: 28px;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .pair h3 { margin: 0 0 8px; font-size: .8rem; color: var(--muted); font-weight: 600; }
+    .product {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .phone-frame {
+      width: 390px;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #1c1714;
+      border-radius: 28px;
+      padding: 12px 10px 20px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.25);
+    }
+    .phone-frame .screen {
+      background: var(--paper-2);
+      border-radius: 18px;
+      padding: 12px;
+      max-height: 80vh;
+      overflow: auto;
+    }
+    .phone-frame .grid-2x4 {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .phone-frame .caption { font-size: 1.05rem; }
+    .note { color: var(--muted); font-size: .85rem; margin: 0 0 16px; }
+    @media (max-width: 720px) {
+      .grid-2x4, .pair, .product { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>BloomingBitz comic — draft review</h1>
+      <p>Standalone preview of draft assets only. The live marketing page is not used.</p>
+    </div>
+    <nav aria-label="Preview modes">
+      <button type="button" data-view="story" aria-pressed="true">Story 2×4</button>
+      <button type="button" data-view="compare" aria-pressed="false">Original vs revised</button>
+      <button type="button" data-view="product" aria-pressed="false">Panels 4–7</button>
+      <button type="button" data-view="mobile" aria-pressed="false">Mobile 390px</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="story" class="view is-on" aria-labelledby="story-h">
+      <p class="kicker">Revised draft</p>
+      <h2 id="story-h">Eight panels, two columns × four rows</h2>
+      <p class="note">Speech stays in the illustrations. Captions below are narrative context, not repeated dialogue.</p>
+      <ol class="grid-2x4">
+        <li>
+          <figure>
+            <img src="panels/01.jpg" width="1600" height="1200" alt="Daughter calling her parents from her kitchen.">
+            <figcaption><span class="title">01 — The Reminder</span><p class="caption">Like many of us, she worries about her parents staying active.</p></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="panels/02.jpg" width="1600" height="1200" alt="Parents on the sofa; mother on the phone.">
+            <figcaption><span class="title">02 — The Excuse</span><p class="caption">They know walking is good for them. Finding the motivation is another matter.</p></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="panels/03.jpg" width="1600" height="1200" alt="Daughter thinking at the table.">
+            <figcaption><span class="title">03 — The Idea</span><p class="caption">Sometimes, a little love is all the motivation we need.</p></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="panels/04.jpg" width="1600" height="1200" alt="Daughter at the table; inset of sending a personal Bloom message.">
+            <figcaption><span class="title">04 — The Gift</span><p class="caption">With BloomingBitz, she sends a beautiful artwork with a heartfelt personal message.</p></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="panels/05.jpg" width="1600" height="1200" alt="Parents delighted at a Bloom waiting to be started.">
+            <figcaption><span class="title">05 — The Surprise</span><p class="caption">A special gift awaits them. All they need to do is start walking.</p></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="panels/06.jpg" width="1600" height="1200" alt="Parents walking; yellow heart artwork revealing in three stages.">
+            <figcaption><span class="title">06 — The Walk</span><p class="caption">With every step, a hidden artwork gradually comes to life.</p></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="panels/07.jpg" width="1600" height="1200" alt="Parents reading the personal message on the Bloom card.">
+            <figcaption><span class="title">07 — The Message</span><p class="caption">As they walk, a personal message from their daughter is unlocked.</p></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="panels/08.jpg" width="1600" height="1200" alt="Parents on a park bench, looking forward to walking tomorrow.">
+            <figcaption><span class="title">08 — The Connection</span><p class="caption">What began as a gentle encouragement becomes something they look forward to together.</p></figcaption>
+          </figure>
+        </li>
+      </ol>
+    </section>
+
+    <section id="compare" class="view" aria-labelledby="compare-h">
+      <p class="kicker">Comparison</p>
+      <h2 id="compare-h">Original production (left) · revised draft (right)</h2>
+      <p class="note">Original files are read from <code>bloomingbitz/media/comic/</code> and are not modified.</p>
+      <div class="compare">
+        <article class="pair">
+          <div><h3>1 original</h3><img src="../comic/01.jpg" width="1200" height="900" alt="Original panel 1"></div>
+          <div><h3>1 revised</h3><img src="panels/01.jpg" width="1600" height="1200" alt="Revised panel 1"></div>
+        </article>
+        <article class="pair">
+          <div><h3>2 original</h3><img src="../comic/02.jpg" width="1200" height="900" alt="Original panel 2"></div>
+          <div><h3>2 revised</h3><img src="panels/02.jpg" width="1600" height="1200" alt="Revised panel 2"></div>
+        </article>
+        <article class="pair">
+          <div><h3>3 original</h3><img src="../comic/03.jpg" width="1200" height="900" alt="Original panel 3"></div>
+          <div><h3>3 revised</h3><img src="panels/03.jpg" width="1600" height="1200" alt="Revised panel 3"></div>
+        </article>
+        <article class="pair">
+          <div><h3>4 original</h3><img src="../comic/04.jpg" width="1200" height="900" alt="Original panel 4"></div>
+          <div><h3>4 revised</h3><img src="panels/04.jpg" width="1600" height="1200" alt="Revised panel 4"></div>
+        </article>
+        <article class="pair">
+          <div><h3>5 original</h3><img src="../comic/05.jpg" width="1200" height="900" alt="Original panel 5"></div>
+          <div><h3>5 revised</h3><img src="panels/05.jpg" width="1600" height="1200" alt="Revised panel 5"></div>
+        </article>
+        <article class="pair">
+          <div><h3>6 original</h3><img src="../comic/06.jpg" width="1200" height="900" alt="Original panel 6"></div>
+          <div><h3>6 revised</h3><img src="panels/06.jpg" width="1600" height="1200" alt="Revised panel 6"></div>
+        </article>
+        <article class="pair">
+          <div><h3>7 original</h3><img src="../comic/07.jpg" width="1200" height="900" alt="Original panel 7"></div>
+          <div><h3>7 revised</h3><img src="panels/07.jpg" width="1600" height="1200" alt="Revised panel 7"></div>
+        </article>
+        <article class="pair">
+          <div><h3>8 original</h3><img src="../comic/08.jpg" width="1200" height="900" alt="Original panel 8"></div>
+          <div><h3>8 revised</h3><img src="panels/08.jpg" width="1600" height="1200" alt="Revised panel 8"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="product" class="view" aria-labelledby="product-h">
+      <p class="kicker">Product accuracy</p>
+      <h2 id="product-h">Panels 4–7 at full draft resolution</h2>
+      <p class="note">Same files as <code>previews/product-review/</code>. Click through to inspect UI and artwork.</p>
+      <div class="product">
+        <figure>
+          <img src="panels/04.jpg" width="1600" height="1200" alt="Panel 4 sender screen">
+          <figcaption><span class="title">04 — The Gift</span><p class="caption">With BloomingBitz, she sends a beautiful artwork with a heartfelt personal message.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="panels/05.jpg" width="1600" height="1200" alt="Panel 5 start walking screen">
+          <figcaption><span class="title">05 — The Surprise</span><p class="caption">A special gift awaits them. All they need to do is start walking.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="panels/06.jpg" width="1600" height="1200" alt="Panel 6 heart reveal stages">
+          <figcaption><span class="title">06 — The Walk</span><p class="caption">With every step, a hidden artwork gradually comes to life.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="panels/07.jpg" width="1600" height="1200" alt="Panel 7 personal message">
+          <figcaption><span class="title">07 — The Message</span><p class="caption">As they walk, a personal message from their daughter is unlocked.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="mobile" class="view" aria-labelledby="mobile-h">
+      <p class="kicker">Mobile readability</p>
+      <h2 id="mobile-h">390px smartphone column</h2>
+      <p class="note">Single-column stack at a typical phone content width. Check narrative captions, heart stages, and the personal message.</p>
+      <div class="phone-frame">
+        <div class="screen">
+          <ol class="grid-2x4">
+            <li>
+              <figure>
+                <img src="panels/01.jpg" width="1600" height="1200" alt="">
+                <figcaption><span class="title">01 — The Reminder</span><p class="caption">Like many of us, she worries about her parents staying active.</p></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="panels/02.jpg" width="1600" height="1200" alt="">
+                <figcaption><span class="title">02 — The Excuse</span><p class="caption">They know walking is good for them. Finding the motivation is another matter.</p></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="panels/03.jpg" width="1600" height="1200" alt="">
+                <figcaption><span class="title">03 — The Idea</span><p class="caption">Sometimes, a little love is all the motivation we need.</p></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="panels/04.jpg" width="1600" height="1200" alt="">
+                <figcaption><span class="title">04 — The Gift</span><p class="caption">With BloomingBitz, she sends a beautiful artwork with a heartfelt personal message.</p></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="panels/05.jpg" width="1600" height="1200" alt="">
+                <figcaption><span class="title">05 — The Surprise</span><p class="caption">A special gift awaits them. All they need to do is start walking.</p></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="panels/06.jpg" width="1600" height="1200" alt="">
+                <figcaption><span class="title">06 — The Walk</span><p class="caption">With every step, a hidden artwork gradually comes to life.</p></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="panels/07.jpg" width="1600" height="1200" alt="">
+                <figcaption><span class="title">07 — The Message</span><p class="caption">As they walk, a personal message from their daughter is unlocked.</p></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="panels/08.jpg" width="1600" height="1200" alt="">
+                <figcaption><span class="title">08 — The Connection</span><p class="caption">What began as a gentle encouragement becomes something they look forward to together.</p></figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll("nav button[data-view]");
+    const views = document.querySelectorAll(".view");
+    function show(id) {
+      views.forEach(function (el) {
+        el.classList.toggle("is-on", el.id === id);
+      });
+      buttons.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-view") === id ? "true" : "false");
+      });
+      history.replaceState(null, "", "#" + id);
+    }
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () { show(btn.getAttribute("data-view")); });
+    });
+    const initial = (location.hash || "#story").slice(1);
+    if (document.getElementById(initial)) show(initial);
+  </script>
+</body>
+</html>
