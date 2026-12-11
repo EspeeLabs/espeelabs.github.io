@@ -7,7 +7,7 @@ const codeLabel = document.getElementById("code-label");
 let wrapped = "";
 function readInvitation() {
   const token = window.location.hash.slice(1);
-  const valid = token.length > 0 && token.length <= 714 && /^[A-Za-z0-9_-]+$/.test(token);
+  const valid = token.length > 0 && token.length <= 2794 && /^[A-Za-z0-9_-]+$/.test(token);
   wrapped = valid ? "BBP1:" + token : "";
   copy.disabled = !valid;
   code.value = "";
