@@ -34,7 +34,7 @@
       <a href="/bloomingbitz/support/">Support</a>
     </nav>
     <h1>BloomingBitz Privacy Policy</h1>
-    <p class="meta">Effective date: 11 December 2026</p>
+    <p class="meta">Effective date: 12 December 2026</p>
 
     <p>BloomingBitz is developed and operated by Shibil Poulose under the EspeeLabs brand.</p>
     <p>BloomingBitz turns walking into the gradual discovery of artwork. This policy explains how information is handled when you use the app, share a Bloom, view rewarded advertisements, or contact support.</p>
@@ -44,9 +44,11 @@
     <p>The app stores information on your iPhone, including:</p>
     <ul>
       <li>walking sessions, step counts, dates, artwork progress, optional labels, and received Bloom Codes</li>
-      <li>in BloomingBitz v1.1 and later, personal messages from newly imported Bloom Codes, stored as readable text in protected app storage on your iPhone after the app validates them</li>
+      <li>for Bloom Codes imported in v1.1 and later, the received code and its validated message, which is stored as readable text in protected app storage</li>
       <li>lifetime and recent credited walking totals used for the welcome greeting, together with which greeting was last shown</li>
-      <li>a Bloom Code and personal message temporarily saved until you tap Done; historical sharing records may also remain</li>
+      <li>for a pending sender Bloom, the encrypted Bloom Code containing the message and the time the reward was earned, saved in protected app storage until you tap Done</li>
+      <li>historical sharing records from earlier versions, where present</li>
+      <li>onboarding progress, including whether you have completed the introduction</li>
       <li>the Celebration Sounds preference</li>
     </ul>
     <p>Lifetime and recent totals are derived from credited walking already stored on this device. They are not a second pedometer and do not include paused time or advertisement rewards.</p>
@@ -59,9 +61,10 @@
 
     <h2>Rewarded advertisements and consent</h2>
     <p>Send a Message offers optional rewarded advertisements through Google AdMob. Each new personalized Bloom Code requires a rewarded advertisement. It grants no artwork entitlement or walking credit. Personal walking does not require viewing advertisements.</p>
-    <p>Google’s advertising and consent services collect the Identifier for Vendors (IDFV) and IP address. Approximate location may be inferred from the IP address. Google does not access the Identifier for Advertisers (IDFA) and does not generate or transmit an SDK Instance ID. IDFV and IP address are used for operational purposes including fraud prevention, invalid traffic prevention, and frequency capping. Under this advertising configuration, Google does not link collected data with other companies’ apps or websites for targeting, profiling, or cross-company advertising measurement.</p>
+    <p>Google’s advertising and consent services may process IP addresses, approximate location inferred from IP addresses, device identifiers, advertising data, app interactions, and diagnostics. Google describes uses including serving ads, limiting how often an ad is shown, reporting, and preventing fraud and invalid traffic.</p>
+    <p>BloomingBitz requests non-personalized rewarded ads and disables ad personalization and Google’s publisher first-party ID in the advertising SDK. Google’s services can still process data for non-personalized advertising and consent.</p>
     <p>The app may contact Google’s consent service at launch, before you choose to view an advertisement. Advertising services may also communicate with Google when preparing or displaying advertisements.</p>
-    <p>BloomingBitz does not supply your walking records, walking totals, or local labels, or personal message content to Google’s advertising SDK. Ad requests are configured to request non-personalized advertisements.</p>
+    <p>BloomingBitz does not send walking records, walking totals, local labels, personal messages, or Bloom Codes to Google’s advertising or consent SDKs.</p>
     <p>BloomingBitz does not currently present Apple’s App Tracking Transparency prompt.</p>
     <p>Where applicable, consent choices are presented through Google’s consent tools. Privacy Options appears in Settings when required by those tools.</p>
     <p>Read more about Google’s practices at <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a> and <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a>.</p>
@@ -69,7 +72,7 @@
     <h2>Sharing Bloom Codes and personal messages</h2>
     <p>When you choose Share Bloom, the app passes an invitation containing a Bloom Code to the sharing destination you select. Copy Bloom Code places the Bloom Code on your clipboard. A Bloom Code carries the personal message and bundled artwork identity, with no expiry. It does not include walking records, local labels, or a rendered artwork image.</p>
     <p>BloomingBitz v1.1 encrypts personal messages in newly created Bloom Codes (v3) for sharing and copying. Older Bloom Codes use an encoding that can be read outside the app. Compatible versions of BloomingBitz have the same built-in decryption key, so anyone with a valid v3 code and a compatible version can import it. The invitation webpage only helps you copy the code locally. The app validates the code and decrypts v3 messages during import.</p>
-    <p>The app unlocks message reading at the recipient’s first walking milestone. The message remains readable in supported History details after closure. A Bloom Code does not authenticate the sender or prove walking. Recipients cannot re-share through the app, but copies already outside the app remain usable. Sharing destinations handle information according to their own policies.</p>
+    <p>The app unlocks message reading at the recipient’s first walking milestone. The message remains readable in supported History details after closure. A Bloom Code does not authenticate the sender or prove walking. The recipient view has no dedicated Share Bloom action. Recipients can copy the revealed message text to the system clipboard and paste it elsewhere. If a recipient taps a link in the message and confirms, BloomingBitz hands the URL to the system to open. The destination may receive information included in the URL. Sharing destinations and sites you open handle information under their own policies.</p>
 
     <h2>Backups, retention, and deletion</h2>
     <p>Saved walking and recipient records remain on your device until you delete the BloomingBitz app. A saved pending sender transaction survives restart, but tapping Done removes local retrieval even if you never shared it. There is no new Sent history or long-term sender retrieval. Copies you already shared or saved remain usable; Done cannot delete those copies. If the app closes before your Bloom Code is saved, you will need another ad to create a new one. Finishing a Bloom closes it. Closed Blooms with at least 100 walked steps appear in History. The app does not currently offer a separate control to erase History while the app remains installed.</p>
